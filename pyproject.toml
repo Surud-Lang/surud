@@ -19,6 +19,7 @@ classifiers = [
 ]
 
 [project.urls]
+Homepage = "https://surud.org"
 Source = "https://github.com/Surud-Lang/surud"
 Issues = "https://github.com/Surud-Lang/surud/issues"
 

@@ -5,6 +5,7 @@
   "license": "Apache-2.0",
   "author": "Surud contributors",
   "repository": "github:Surud-Lang/surud",
+  "homepage": "https://surud.org",
   "main": "index.js",
   "bin": { "surud": "index.js" },
   "engines": { "node": ">=18" },
