@@ -61,7 +61,35 @@ emit total
 
 At event 3, `prev(total)` returns 5. The intervening reading of 7 belongs to sensor 2.
 
-## Try it
+## Try it with Node.js
+
+Use Node.js 18+ and Python 3.11+ on Linux. The npm package includes the Surud interpreter source.
+Each call starts a local `python3` process. You do not need a separate pip installation.
+
+```sh
+npm install surud
+```
+
+```js
+const { run } = require('surud');
+const source = `on sensor value
+by sensor 2
+total = add(prev(total),value)
+emit total`;
+const { outputs, steps } = run(source, [[1, 5], [2, 7], [1, 3], [2, 4]]);
+console.log(outputs, steps); // [5, 7, 8, 11] 104
+```
+
+The command line reads a JSON array of events from standard input and prints the outputs.
+
+```sh
+echo '[[1,5],[2,7],[1,3],[2,4]]' | npx surud node_modules/surud/examples/totals.surud
+```
+
+The Node.js API and CLI accept and return only JavaScript safe integers.
+Use the Python API for the full signed 64-bit range.
+
+## Try it with Python
 
 Use Python 3.11 or later on Linux. In a virtual environment, install Surud with pip.
 
