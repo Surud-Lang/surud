@@ -1,5 +1,7 @@
 # Surud · Суруд · سرود
 
+![Surud, a programming language for LLMs. One melody passes from people to a model and on to native code.](https://raw.githubusercontent.com/Surud-Lang/surud/main/assets/surud-featured.png)
+
 **Surud is an experimental programming language designed specifically for large language models (LLMs) to write and maintain software.**
 
 What would a programming language look like if we designed it around how models learn, generate and revise code?
