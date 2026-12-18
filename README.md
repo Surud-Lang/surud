@@ -61,20 +61,27 @@ At event 3, `prev(total)` returns 5. The intervening reading of 7 belongs to sen
 
 ## Try it
 
-Run this from the repository root on Linux with Python 3.11 or later.
-The interpreter uses only the standard library. You can run the [example](examples/totals.surud) without a model or API key.
+Use Python 3.11 or later on Linux. In a virtual environment, install Surud with pip.
 
 ```sh
-python3 - <<'PY'
-from pathlib import Path
-from compiler import translate
-from lab.core import execute
+pip install surud
+```
 
-source = Path("examples/totals.surud").read_text()
+For a local checkout, run `python3 -m pip install .` from the repository root instead.
+The interpreter uses only the standard library. You can run this example without a model or API key.
+
+```sh
+python3 - <<'PYTHON'
+from surud import execute, translate
+
+source = """on sensor value
+by sensor 2
+total = add(prev(total),value)
+emit total"""
 events = [[1, 5], [2, 7], [1, 3], [2, 4]]
 outputs, steps = execute(translate(source), events)
 print(outputs)
-PY
+PYTHON
 ```
 
 Expected output
@@ -100,14 +107,14 @@ Read event → Select key → Evaluate equations → Emit one integer → Save t
 - `count` checks a condition across keys. Each key adds work.
 - `emit` produces one output. A new stream starts with empty history.
 
-For a second example, read the [moving average](examples/average.surud).
+For a second example, read the [moving average](https://github.com/Surud-Lang/surud/blob/main/examples/average.surud).
 It clamps each reading to 0–100 and averages up to three readings.
 The input `[[-5], [50], [120], [0]]` produces `[0, 25, 50, 50]`.
 
 ## Scope
 
 The prototype uses signed 64-bit integers. Each stream has at most 32 events, 64 memory cells and 100,000 execution steps.
-See the [limits](protocol/limits.json) and [translator](compiler.py).
+See the [limits](https://github.com/Surud-Lang/surud/blob/main/surud/protocol/limits.json) and [translator](https://github.com/Surud-Lang/surud/blob/main/surud/compiler.py).
 
 The examples demonstrate the language rules. Whether Surud reduces errors or total cost across model handoffs remains an open question.
 
@@ -123,7 +130,7 @@ Explain which mistake a model might make and how we could test your proposal.
 **Submitting a patch?**
 
 1. Fork the repository and create a branch for one change.
-2. Run the example above and check the output.
+2. Run `python3 -m unittest test_surud` from the repository root.
 3. Include a reproducible check for any behavior you change.
 4. Open a pull request against `main` and describe what you tested.
 
@@ -131,5 +138,5 @@ A maintainer reviews each pull request before merging it.
 
 ## License
 
-Copyright 2026 Surud contributors. Licensed under the [Apache License 2.0](LICENSE).
+Copyright 2026 Surud contributors. Licensed under the [Apache License 2.0](https://github.com/Surud-Lang/surud/blob/main/LICENSE).
 Contributions submitted for inclusion in Surud use the same license unless explicitly stated otherwise.

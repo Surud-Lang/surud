@@ -1,8 +1,8 @@
 """Surud 0.1.0. Translate keyed equations to the closed event core."""
 import re
 
-from lab.controls import WORDS, parse
-from lab.core import Fault, LIMIT, SIG, validate
+from .lab.controls import WORDS, parse
+from .lab.core import Fault, LIMIT, SIG, validate
 
 
 OPS = {name: op for name, op in WORDS.items() if op in SIG and SIG[op][0] != "s" and op != "get"}

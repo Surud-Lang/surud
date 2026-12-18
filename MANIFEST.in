@@ -1,0 +1,2 @@
+include examples/*.surud
+include test_surud.py

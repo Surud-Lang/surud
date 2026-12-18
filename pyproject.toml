@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "surud"
+version = "0.1.0"
+description = "An experimental programming language for LLMs to write and maintain software"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Surud contributors"}]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Interpreters",
+]
+
+[project.urls]
+Source = "https://github.com/Surud-Lang/surud"
+Issues = "https://github.com/Surud-Lang/surud/issues"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["surud", "surud.lab"]
+
+[tool.setuptools.package-data]
+surud = ["protocol/limits.json", "controls/readable/grammar.json"]
