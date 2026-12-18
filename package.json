@@ -1,0 +1,13 @@
+{
+  "name": "surud",
+  "version": "0.1.0",
+  "description": "Run Surud programs from Node.js using the bundled Python interpreter code (requires Python 3.11+)",
+  "license": "Apache-2.0",
+  "author": "Surud contributors",
+  "repository": "github:Surud-Lang/surud",
+  "main": "index.js",
+  "bin": { "surud": "index.js" },
+  "engines": { "node": ">=18" },
+  "files": ["index.js", "bridge.py", "surud/**/*.py", "surud/**/*.json", "examples/*.surud"],
+  "scripts": { "test": "python3 -m unittest test_surud test_npm" }
+}
