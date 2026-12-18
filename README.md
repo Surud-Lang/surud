@@ -9,7 +9,7 @@ What would a programming language look like if we designed it around how models 
 Surud means *song* in Tajik. A different musician can play the same song.
 Can a new model change a program without losing the behavior people rely on?
 
-[Node.js quickstart](#try-it-with-nodejs) · [Python quickstart](#try-it-with-python)
+[Website](https://surud.org) · [Node.js quickstart](#try-it-with-nodejs) · [Python quickstart](#try-it-with-python)
 
 ## The vision
 
