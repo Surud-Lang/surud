@@ -157,6 +157,12 @@ For a second example, read the [moving average](https://github.com/Surud-Lang/su
 It clamps each reading to 0–100 and averages up to three readings.
 The input `[[-5], [50], [120], [0]]` produces `[0, 25, 50, 50]`.
 
+## Language reference
+
+The [language reference](https://github.com/Surud-Lang/surud/blob/main/REFERENCE.md) is the complete language on one page.
+It gives the grammar, all 12 operations, the rules for history and keys, and the limits.
+Give this page to a model that writes Surud. A test runs each of its examples.
+
 ## Scope
 
 The prototype uses signed 64-bit integers. Each stream has at most 32 events, 64 memory cells and 100,000 execution steps.
