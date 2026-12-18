@@ -9,6 +9,8 @@ What would a programming language look like if we designed it around how models 
 Surud means *song* in Tajik. A different musician can play the same song.
 Can a new model change a program without losing the behavior people rely on?
 
+[Node.js quickstart](#try-it-with-nodejs) · [Python quickstart](#try-it-with-python)
+
 ## The vision
 
 People should be able to design and review software without writing its implementation by hand.
@@ -63,12 +65,16 @@ At event 3, `prev(total)` returns 5. The intervening reading of 7 belongs to sen
 
 ## Try it with Node.js
 
-Use Node.js 18+ and Python 3.11+ on Linux. The npm package includes the Surud interpreter source.
+Use Node.js 18+ and Python 3.11+ on Linux. The [npm package](https://www.npmjs.com/package/surud) includes the Surud interpreter source.
 Each call starts a local `python3` process. You do not need a separate pip installation.
 
 ```sh
 npm install surud
 ```
+
+### JavaScript API
+
+Save this example as `totals.cjs`.
 
 ```js
 const { run } = require('surud');
@@ -77,14 +83,24 @@ by sensor 2
 total = add(prev(total),value)
 emit total`;
 const { outputs, steps } = run(source, [[1, 5], [2, 7], [1, 3], [2, 4]]);
-console.log(outputs, steps); // [5, 7, 8, 11] 104
+console.log(outputs, steps);
 ```
 
-The command line reads a JSON array of events from standard input and prints the outputs.
+```sh
+node totals.cjs
+```
+
+The example prints `[ 5, 7, 8, 11 ] 104`. The last number counts interpreter steps.
+
+### Command line
+
+Run the same example with the bundled Surud file. The CLI reads a JSON array of events from standard input.
 
 ```sh
 echo '[[1,5],[2,7],[1,3],[2,4]]' | npx surud node_modules/surud/examples/totals.surud
 ```
+
+The CLI prints `[5,7,8,11]`. Replace the bundled file path with your own `.surud` file to run a different program.
 
 The Node.js API and CLI accept and return only JavaScript safe integers.
 Use the Python API for the full signed 64-bit range.
@@ -160,7 +176,7 @@ Explain which mistake a model might make and how we could test your proposal.
 **Submitting a patch?**
 
 1. Fork the repository and create a branch for one change.
-2. Run `python3 -m unittest test_surud` from the repository root.
+2. Run `npm test` from the repository root to check both the Python and Node.js interfaces.
 3. Include a reproducible check for any behavior you change.
 4. Open a pull request against `main` and describe what you tested.
 
