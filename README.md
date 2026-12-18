@@ -1,4 +1,4 @@
-# Surud · Суруд
+# Surud
 
 ![Surud, a programming language for LLMs. One melody passes from people to a model and on to native code.](https://raw.githubusercontent.com/Surud-Lang/surud/main/assets/surud-featured.png)
 
