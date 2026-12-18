@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Surud">
+<rect width="100" height="100" rx="22" fill="#14163A"/>
+<g transform="translate(12 12) scale(.76)">
+<path d="M50 8L62.3 20.3H79.7V37.7L92 50L79.7 62.3V79.7H62.3L50 92L37.7 79.7H20.3V62.3L8 50L20.3 37.7V20.3H37.7Z" stroke="#F5F1E6" stroke-width="7"/>
+<path d="M31 50C37 32 45 32 50 50S63 68 69 50" stroke="#F2B84B" stroke-width="10"/>
+</g>
+</svg>
