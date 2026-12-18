@@ -1,0 +1,135 @@
+# Surud · Суруд · سرود
+
+**Surud is an experimental programming language designed specifically for large language models (LLMs) to write and maintain software.**
+
+What would a programming language look like if we designed it around how models learn, generate and revise code?
+
+Surud means *song* in Tajik. A different musician can play the same song.
+Can a new model change a program without losing the behavior people rely on?
+
+## The vision
+
+People should be able to design and review software without writing its implementation by hand.
+We want people and AI to specify what the system does, including what happens when something fails.
+
+```text
+People and AI   Define behavior through block diagrams, flows and tests
+      ↓
+LLMs            Write, test and maintain the implementation in Surud
+      ↓
+Compiler        Generate efficient native machine code
+```
+
+We also want Surud programs to work with existing libraries and applications.
+For example, a Surud component could use Python libraries for statistics or supply application logic to a Flutter interface.
+
+## What makes a language useful to an LLM?
+
+Our first research question is how to represent programs. Even the order of operations and operands is open to study.
+The best notation for a first draft might make a later edit harder.
+
+We plan to give one model a manual and a requirement. A fresh model then receives the program and a new requirement.
+Both versions must pass independent checks. We will compare success rates and total cost, including failed attempts and repairs.
+
+## What runs today
+
+Surud 0.1.0 is a small interpreter for event streams. It explores how much state a model should manage explicitly.
+The prototype has no diagram editor, native compiler or Python and Flutter integrations yet.
+
+### Four lines, two running totals
+
+Imagine a model has written a running total for one sensor. You ask it to support two sensors with independent totals.
+The model adds `sensor` to the input and declares `by sensor 2`. The equation stays the same.
+
+```text
+on sensor value
+by sensor 2
+total = add(prev(total),value)
+emit total
+```
+
+`by sensor 2` gives sensors 1 and 2 separate histories. Each starts at zero.
+
+| Event | Sensor | Reading | Previous total | Output |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 1 | 5 | 0 | **5** |
+| 2 | 2 | 7 | 0 | **7** |
+| 3 | 1 | 3 | 5 | **8** |
+| 4 | 2 | 4 | 7 | **11** |
+
+At event 3, `prev(total)` returns 5. The intervening reading of 7 belongs to sensor 2.
+
+## Try it
+
+Run this from the repository root on Linux with Python 3.11 or later.
+The interpreter uses only the standard library. You can run the [example](examples/totals.surud) without a model or API key.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+from compiler import translate
+from lab.core import execute
+
+source = Path("examples/totals.surud").read_text()
+events = [[1, 5], [2, 7], [1, 3], [2, 4]]
+outputs, steps = execute(translate(source), events)
+print(outputs)
+PY
+```
+
+Expected output
+
+```text
+[5, 7, 8, 11]
+```
+
+Remove the `by sensor 2` line and repeat the command. Both sensors now share one total.
+The output becomes `[5, 12, 15, 19]`.
+
+## How an event changes state
+
+```text
+Read event → Select key → Evaluate equations → Emit one integer → Save this key's values
+                              ↑
+                     prev reads the saved values
+```
+
+- `on` names the input columns in order.
+- `by` selects a history using an integer key. Without it, every event shares one history.
+- Equations run in source order. `prev` reads the last saved value even after an equation changes.
+- `count` checks a condition across keys. Each key adds work.
+- `emit` produces one output. A new stream starts with empty history.
+
+For a second example, read the [moving average](examples/average.surud).
+It clamps each reading to 0–100 and averages up to three readings.
+The input `[[-5], [50], [120], [0]]` produces `[0, 25, 50, 50]`.
+
+## Scope
+
+The prototype uses signed 64-bit integers. Each stream has at most 32 events, 64 memory cells and 100,000 execution steps.
+See the [limits](protocol/limits.json) and [translator](compiler.py).
+
+The examples demonstrate the language rules. Whether Surud reduces errors or total cost across model handoffs remains an open question.
+
+## Contributing
+
+Small examples that expose confusing behavior are especially useful. Use synthetic data and omit credentials.
+
+**Reporting a bug?** Open an issue with the Surud source, input events, expected output and actual output.
+
+**Proposing a language change?** Show a program before and after the change.
+Explain which mistake a model might make and how we could test your proposal.
+
+**Submitting a patch?**
+
+1. Fork the repository and create a branch for one change.
+2. Run the example above and check the output.
+3. Include a reproducible check for any behavior you change.
+4. Open a pull request against `main` and describe what you tested.
+
+A maintainer reviews each pull request before merging it.
+
+## License
+
+Copyright 2026 Surud contributors. Licensed under the [Apache License 2.0](LICENSE).
+Contributions submitted for inclusion in Surud use the same license unless explicitly stated otherwise.

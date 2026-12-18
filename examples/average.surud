@@ -1,0 +1,5 @@
+on sample
+x = minimum(100,maximum(0,sample))
+last = prev(x)
+n = minimum(3,add(prev(n),1))
+emit divide(add(x,add(last,prev(last))),n)

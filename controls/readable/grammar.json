@@ -1,0 +1,5 @@
+{
+  "version": "1.0.1", "header": "1..4 distinct [a-z][a-z_]* separated by spaces then LF",
+  "term": "field | -?[0-9]+ | operation '(' term (',' term)* ')'",
+  "operations": {"sequence":"seq","write":"store","read":"get","emit":"emit","when":"when","while":"while","choose":"if","equal":"eq","less":"lt","both":"and","add":"+","subtract":"-","multiply":"*","divide":"//","minimum":"min","maximum":"max"}
+}

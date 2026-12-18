@@ -1,0 +1,4 @@
+on sensor value
+by sensor 2
+total = add(prev(total),value)
+emit total
