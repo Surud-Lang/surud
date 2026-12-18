@@ -23,9 +23,9 @@ class NpmTests(unittest.TestCase):
 
     def test_invalid_inputs(self):
         for source, events, reason in [
-            ("on x\\nemit read(0)", "[[1]]", "unsupported"),
-            ("on x\\nemit x", "[[9007199254740992]]", "safe integer"),
-            ("on x\\nemit 9007199254740992", "[[1]]", "safe integer"),
+            ("on x\nemit read(0)", "[[1]]", "unsupported"),
+            ("on x\nemit x", "[[9007199254740992]]", "safe integer"),
+            ("on x\nemit 9007199254740992", "[[1]]", "safe integer"),
         ]:
             with self.subTest(reason=reason, source=source):
                 script = f"require('.').run({json.dumps(source)}, {events})"
