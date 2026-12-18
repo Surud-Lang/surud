@@ -9,5 +9,5 @@
   "bin": { "surud": "index.js" },
   "engines": { "node": ">=18" },
   "files": ["index.js", "bridge.py", "surud/**/*.py", "surud/**/*.json", "examples/*.surud"],
-  "scripts": { "test": "python3 -m unittest test_surud test_npm" }
+  "scripts": { "test": "python3 -m unittest test_surud test_npm test_reference" }
 }
