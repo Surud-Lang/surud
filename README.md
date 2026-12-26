@@ -32,8 +32,8 @@ For example, a Surud component could use Python libraries for statistics or supp
 Our first research question is how to represent programs. Even the order of operations and operands is open to study.
 The best notation for a first draft might make a later edit harder.
 
-The test that we plan gives one model a manual and a requirement. A fresh model then receives the program and a new requirement.
-Both versions must pass independent checks. We will compare success rates and total cost, including failed attempts and repairs.
+The test that we designed gives one model a manual and a requirement. A fresh model then receives the program and a new requirement.
+Both versions must pass independent checks. The search for a new language stopped on 26 December 2026, after plain Python passed 12 of 12 chains of edits ([report](https://github.com/Surud-Lang/surud/blob/main/results/chains-1.md)), and the founder decides what happens with Surud.
 
 ## What runs today
 
