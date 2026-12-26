@@ -12,12 +12,12 @@ Plain Python passed 12 of 12 chains: small programs with two functions, a build 
 | three, the last one allowed | 4 |
 | failed after three | 0 |
 
-65 of 72 steps were correct at the first try. 7 of 12 programs needed a repair after a failed public test. Four of them passed only at the third and last try. Tests showed every mistake, one only at the second try. Two code checkers showed none.
+65 of 72 steps were correct at the first try. 7 of 12 programs needed a repair after a failed test. Four of them passed only at the third and last try. Tests showed every mistake, one only at the second try. Two code checkers showed none.
 
 In all seven steps with a repair, the first submission broke a function that was correct before. The test did not plan this analysis, and six of the seven steps follow the same kind of change, so this is no general rate.
 By one agent’s reading, the first try in those six lost an earlier rule that the message did not repeat. The record does not show if this caused the mistakes.
 
-The model saw the result of each public test. A private check ran last.
+The model saw the results of one set of tests after each try. A second check, which it never saw, ran last. Two of the 83 answers stood in a code fence, and the test removed it.
 
 ## Limits
 
