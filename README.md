@@ -32,7 +32,7 @@ For example, a Surud component could use Python libraries for statistics or supp
 Our first research question is how to represent programs. Even the order of operations and operands is open to study.
 The best notation for a first draft might make a later edit harder.
 
-We plan to give one model a manual and a requirement. A fresh model then receives the program and a new requirement.
+Our full test will give one model a manual and a requirement. A fresh model then receives the program and a new requirement.
 Both versions must pass independent checks. We will compare success rates and total cost, including failed attempts and repairs.
 
 ## What runs today
@@ -169,6 +169,10 @@ The prototype uses signed 64-bit integers. Each stream has at most 32 events, 64
 See the [limits](https://github.com/Surud-Lang/surud/blob/main/surud/protocol/limits.json) and [translator](https://github.com/Surud-Lang/surud/blob/main/surud/compiler.py).
 
 The examples demonstrate the language rules. Whether Surud reduces errors or total cost across model handoffs remains an open question.
+
+A first exploratory run compared plain Python with three other configurations on six small tasks with one model, and plain Python came first under a rule for code fences set before the run.
+Surud 0.1.0 did not take part, and the result releases no new language and no new version.
+The [report](https://github.com/Surud-Lang/surud/blob/main/results/selection-1.md) gives the numbers and the limits.
 
 ## Contributing
 
