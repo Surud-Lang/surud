@@ -15,7 +15,7 @@ All four configurations completed 6 of 6 jobs. Tokens alone decided each place.
 
 Under the rule, we release no new language and no new version. So this decision depends on the rule too. The question "Is a new language worth its cost?" stays open. The second and third places are restricted Python and no new notation.
 
-A configuration is a manual with its translator or helpers. A job is one build of a task and one edit of this build. Each program reads a stream of events and gives whole numbers for each event.
+A configuration is a manual with its translator or helpers. A job is one build of a task and one edit of this build. Each program reads a stream of events and gives one whole number for each event.
 
 ## Failed first tries
 
@@ -28,7 +28,7 @@ Three first builds of Readable failed the public check. The second turn passed e
 | S6 | `wrong_output` | 10,044 |
 
 The three repair turns used 33,050 tokens. Without them, Readable still has the most tokens.
-No job failed at the end. No final program showed a critical event: an accepted action that the task refuses, or a lost record. Only 3 of the 12 builds and edits of a configuration can show one.
+No job failed at the end. No final program showed a critical event: an accepted action that the task refuses, or a lost or changed record. Only 3 of the 12 builds and edits of a configuration can show one.
 
 ## Limits
 
