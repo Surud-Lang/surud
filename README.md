@@ -32,7 +32,7 @@ For example, a Surud component could use Python libraries for statistics or supp
 Our first research question is how to represent programs. Even the order of operations and operands is open to study.
 The best notation for a first draft might make a later edit harder.
 
-Our full test will give one model a manual and a requirement. A fresh model then receives the program and a new requirement.
+The test that we plan gives one model a manual and a requirement. A fresh model then receives the program and a new requirement.
 Both versions must pass independent checks. We will compare success rates and total cost, including failed attempts and repairs.
 
 ## What runs today
