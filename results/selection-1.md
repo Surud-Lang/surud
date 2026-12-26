@@ -15,7 +15,7 @@ All four configurations completed 6 of 6 jobs. Tokens alone decided each place.
 
 Under the rule, we release no new language and no new version. So this decision depends on the rule too. The question "Is a new language worth its cost?" stays open. The second and third places are restricted Python and no new notation.
 
-A configuration is a manual with its translator or helpers. A job is one build of a task and one edit of this build.
+A configuration is a manual with its translator or helpers. A job is one build of a task and one edit of this build. Each program reads a stream of events and gives whole numbers for each event.
 
 ## Failed first tries
 
@@ -28,12 +28,13 @@ Three first builds of Readable failed the public check. The second turn passed e
 | S6 | `wrong_output` | 10,044 |
 
 The three repair turns used 33,050 tokens. Without them, Readable still has the most tokens.
-No job failed at the end. No critical event occurred, but only 3 of the 12 releases of a configuration can show one.
+No job failed at the end. No final program showed a critical event: an accepted action that the task refuses, or a lost record. Only 3 of the 12 builds and edits of a configuration can show one.
 
 ## Limits
 
 - One model, one draw for each configuration and task, six small tasks.
 - All 24 jobs passed. So the run shows cost on small tasks, and not reliability.
+- The four are finalists of 27 configurations that ran on 12 other tasks. Those runs are not published.
 - The two restricted forms are parent and child. They are not two independent tries.
 - The Python manual tells the model to answer at once: "Do not deliberate or draft". The lead of Python over second place is thinking tokens. No control separates the language from its manual.
 - No independent audit exists. One model family designed, tuned, programmed, wrote the tasks, reviewed and decided. A second AI agent computed the token counts again from the raw record. Nobody repeated the judgment of a program.
@@ -48,7 +49,7 @@ No job failed at the end. No critical event occurred, but only 3 of the 12 relea
 The project set a rule before the run: if none of our own designs ranks before the conventional side, the result is published and no new language follows. Our own designs here are the two restricted forms.
 After the result, a council of AI agents applied this rule and counted plain Python to the conventional side.
 No package, engine source or version changes.
-The next step is one small test: does plain Python fail on long chains of edits? Its tasks, pass mark and end date are fixed before it starts. If Python passes, the search for a new language stops.
+The next step is one small test: does plain Python fail on long chains of edits? Its tasks, pass mark and end date are fixed before it starts. If Python passes, the search for a new language stops, and the founder decides on Surud.
 A council decides later which task parts become public.
 
 ## File hashes

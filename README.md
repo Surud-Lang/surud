@@ -170,9 +170,9 @@ See the [limits](https://github.com/Surud-Lang/surud/blob/main/surud/protocol/li
 
 The examples demonstrate the language rules. Whether Surud reduces errors or total cost across model handoffs remains an open question.
 
-A first exploratory run compared plain Python with three other configurations on six small tasks with one model, and plain Python came first under a rule for code fences set before the run.
-Surud 0.1.0 did not take part, and the result releases no new language and no new version.
-The [report](https://github.com/Surud-Lang/surud/blob/main/results/selection-1.md) gives the numbers and the limits.
+The first published run, an exploratory one, compared plain Python with three other configurations on six small tasks with one model.
+Plain Python came first only because a rule, set before the run, removed a code fence from 4 of its 12 answers. Without it, both restricted forms of Python rank before it.
+Surud 0.1.0 did not take part, no new language or version follows, and the [report](https://github.com/Surud-Lang/surud/blob/main/results/selection-1.md) gives the numbers and the limits.
 
 ## Contributing
 
