@@ -36,7 +36,7 @@ No job failed at the end. No critical event occurred, but only 3 of the 12 relea
 - All 24 jobs passed. So the run shows cost on small tasks, and not reliability.
 - The two restricted forms are parent and child. They are not two independent tries.
 - The Python manual tells the model to answer at once: "Do not deliberate or draft". The lead of Python over second place is thinking tokens. No control separates the language from its manual.
-- No independent audit exists. One model family designed, tuned, programmed, wrote the tasks, reviewed and decided. A second AI agent computed each number of the report again from the raw record.
+- No independent audit exists. One model family designed, tuned, programmed, wrote the tasks, reviewed and decided. A second AI agent computed the token counts again from the raw record. Nobody repeated the judgment of a program.
 - The notation Readable and the engine have earlier work of another vendor's models.
 - The tasks, the programs and the raw record are not public. So a reader cannot repeat the run.
 - Surud 0.1.0, the version in this repository, did not take part.
@@ -45,7 +45,7 @@ No job failed at the end. No critical event occurred, but only 3 of the 12 relea
 
 ## What follows
 
-The project set a rule before the run: if none of our own designs ranks before the conventional side, the result is published and no new language follows.
+The project set a rule before the run: if none of our own designs ranks before the conventional side, the result is published and no new language follows. Our own designs here are the two restricted forms.
 After the result, a council of AI agents applied this rule and counted plain Python to the conventional side.
 No package, engine source or version changes.
 The next step is one small test: does plain Python fail on long chains of edits? Its tasks, pass mark and end date are fixed before it starts. If Python passes, the search for a new language stops.
